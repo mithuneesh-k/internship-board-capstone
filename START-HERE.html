@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production-Ready Capstone - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12" opacity=".5"/><path d="M13.488 6.446a.75.75 0 0 1 .53.918l-2.588 9.66a.75.75 0 0 1-1.449-.389l2.589-9.659a.75.75 0 0 1 .918-.53M14.97 8.47a.75.75 0 0 1 1.06 0l.209.208c.635.635 1.165 1.165 1.529 1.642c.384.504.654 1.036.654 1.68s-.27 1.176-.654 1.68c-.364.477-.894 1.007-1.53 1.642l-.208.208a.75.75 0 1 1-1.06-1.06l.171-.172c.682-.682 1.139-1.14 1.434-1.528c.283-.37.347-.586.347-.77s-.064-.4-.347-.77c-.295-.387-.752-.846-1.434-1.528l-.171-.172a.75.75 0 0 1 0-1.06m-7 0a.75.75 0 0 1 1.06 1.06l-.171.172c-.682.682-1.138 1.14-1.434 1.528c-.283.37-.346.586-.346.77s.063.4.346.77c.296.387.752.846 1.434 1.528l.172.172a.75.75 0 1 1-1.061 1.06l-.208-.208c-.636-.635-1.166-1.165-1.53-1.642c-.384-.504-.653-1.036-.653-1.68s.27-1.176.653-1.68c.364-.477.894-1.007 1.53-1.642z"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Full Stack Development &middot; Task 4</div>
+<h1>Production-Ready Capstone</h1>
+<p>Turn the previous milestones into a polished full-stack internship portal and present the engineering decisions.</p>
+<div class="chips"><span>Beginner-friendly</span><span>6–8 hours</span><span>11 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>The board works on your laptop. Tarang wants to share it with students next week, so it must run somewhere public, tell the team when it is unhealthy, and survive a careful review.</p><p>Polish the journey, add structured logs with redaction, health and readiness checks, deploy it, prove it with a smoke test, and measure accessibility, performance, security and regressions.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>src/logger.js</code></td><td>JSON-lines logger with deep redaction and a request logger (TODOs).</td></tr><tr><td><code>src/request-id.js</code></td><td>Request id middleware (done; read it).</td></tr><tr><td><code>src/health.js</code></td><td>/health (alive) and /ready (database works) endpoints to write.</td></tr><tr><td><code>scripts/smoke-check.mjs</code></td><td>Smoke test for the deployed app: health, ready, list, 404, headers, load time.</td></tr><tr><td><code>test/ops.test.js</code></td><td>5 node:test checks: redaction, log lines, request log, health/ready (including a broken database), request ids.</td></tr><tr><td><code>RELEASE_STEPS.md</code></td><td>Wiring, configuration, deploy, smoke test and quality passes, step by step.</td></tr><tr><td><code>.env.example</code></td><td>Every setting the app reads, with safe example values.</td></tr><tr><td><code>quality_audit.xlsx</code></td><td>Workbook: Lighthouse before/after, issues log, performance budget, 13-step regression run.</td></tr><tr><td><code>release_checklist.md</code></td><td>Final checklist before you submit.</td></tr><tr><td><code>walkthrough_script.md</code></td><td>Shot-by-shot plan for the two-minute walkthrough video.</td></tr><tr><td><code>README_final_template.md</code></td><td>Final README structure with configuration, quality, security and operations sections.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Follow <code>RELEASE_STEPS.md</code> step 1 and make <code>test/ops.test.js</code> pass.</li><li>Replace every console.log with the logger.</li><li>Deploy, set the health check path, then run <code>node scripts/smoke-check.mjs &lt;your URL&gt;</code>.</li><li>Run Lighthouse and axe; fill <code>quality_audit.xlsx</code>; fix the top issues.</li><li>Write the final README and record the walkthrough using <code>walkthrough_script.md</code>.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Polish the complete user journey and mobile experience.</li><li>Add meaningful logging, health checks, and a useful README.</li><li>Run accessibility, performance, security, and regression checks.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>Live URL that passes the smoke test.</li><li>Logs are JSON lines with request ids and no personal data.</li><li>Before/after numbers that show real fixes.</li><li>README someone else can deploy from.</li><li>Walkthrough that shows the journey, tests and checks in two minutes.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>SQLite file lost on every deploy without saying so.</li><li>Health check that always returns 200 even when the database is broken.</li><li>Logging full request bodies.</li><li>Lighthouse run on desktop only.</li><li>A walkthrough with no voice or longer than three minutes.</li></ul>
+<h2>Free tools that work for this task</h2><p>Render, Railway, Fly.io or a VPS, Chrome Lighthouse, axe DevTools (free extension), OBS or Loom, Node.js 22.13+.</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> Live application, GitHub repository, test evidence, and walkthrough video link.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/full-stack-development-task-4.html">https://edvyro.in/datasets/task-kits/full-stack-development-task-4.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>
